@@ -2,9 +2,12 @@
 
 ## Why do you need an admin password to design a pump?
 
-Arc for Windows is on its way back. We took 0.1.0 down because it could check the wrong part of a design and still say it passed. If you installed it, remove it with `scoop uninstall archee-arc`, and check again what it checked for you.
+```powershell
+scoop bucket add archee https://github.com/Archee-Studio/scoop-bucket
+scoop install archee/archee-arc
+```
 
-On a Mac or Linux, [install Arc here](https://github.com/Archee-Studio/arc).
+Then type `arc`. No [Scoop](https://scoop.sh) yet? It takes a minute, and no admin password either.
 
 | | |
 | --- | --- |
