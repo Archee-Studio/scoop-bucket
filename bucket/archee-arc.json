@@ -1,0 +1,14 @@
+{
+    "version": "0.1.0",
+    "description": "Language for machines, and the command that checks and draws them",
+    "homepage": "https://github.com/Archee-Studio/arc",
+    "license": "Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Archee-Studio/arc/releases/download/v0.1.0/arc-0.1.0-windows-x86_64.zip",
+            "hash": "bf1802309e49e7a30a273408fc51d48b57aedf87ad39301daf4645cd4d799bff",
+            "extract_dir": "arc-0.1.0-windows-x86_64"
+        }
+    },
+    "bin": "arc.exe"
+}
