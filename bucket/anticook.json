@@ -1,0 +1,14 @@
+{
+    "version": "0.1.0",
+    "description": "Runs Claude Code, Codex and Antigravity on the account that goes stale first",
+    "homepage": "https://github.com/Archee-Studio/anticook",
+    "license": "Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Archee-Studio/anticook/releases/download/v0.1.0/anticook-0.1.0-windows-x86_64.zip",
+            "hash": "9232a0f4263cd101f3e765db8587e2fe6231156426f84800919a6fe3b0dd21ea",
+            "extract_dir": "anticook-0.1.0-windows-x86_64"
+        }
+    },
+    "bin": "cook.exe"
+}
