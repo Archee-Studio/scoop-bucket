@@ -17,12 +17,17 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { tool: arc, file: archee-arc }
-          - { tool: anticook, file: anticook }
-          - { tool: cadaver, file: cadaver }
+          - { tool: arc, repo: Archee-Studio/arc, asset: archee-arc.json, prerelease: false }
+          - { tool: anticook, repo: Archee-Studio/anticook, asset: anticook.json, prerelease: false }
+          - { tool: cadaver, repo: Archee-Studio/cadaver, asset: cadaver.json, prerelease: true }
     permissions:
       contents: write
-    uses: ./.github/workflows/tool.yml
+    uses: Archee-Studio/.github/.github/workflows/tap-update.yml@main
     with:
       tool: ${{ matrix.tool }}
-      file: ${{ matrix.file }}
+      repo: ${{ matrix.repo }}
+      kind: scoop
+      asset: ${{ matrix.asset }}
+      prerelease: ${{ matrix.prerelease }}
+      commit_name: ${{ vars.COMMIT_NAME }}
+      commit_email: ${{ vars.COMMIT_EMAIL }}
