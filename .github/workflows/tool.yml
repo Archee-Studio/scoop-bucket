@@ -19,22 +19,40 @@ jobs:
     timeout-minutes: 5
     outputs:
       new: ${{ steps.compare.outputs.new }}
+      ready: ${{ steps.asset.outputs.ready }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: gh release download --repo "Archee-Studio/$TOOL" --pattern "$FILE.json" --dir new
+      - id: asset
+        run: |
+          repo="Archee-Studio/$TOOL"
+          if [[ ! -f "bucket/$FILE.json" ]]; then
+            tag=$(gh release list --repo "$repo" --exclude-drafts --limit 1 --json tagName --jq '.[0].tagName // empty')
+            if [[ -z "$tag" ]]; then exit 0; fi
+            gh release view "$tag" --repo "$repo" --json tagName,assets > release.json
+          else
+            gh release view --repo "$repo" --json tagName,assets > release.json
+          fi
+          if [[ ! -f "bucket/$FILE.json" ]] && ! jq -e --arg file "$FILE.json" 'any(.assets[]; .name == $file)' release.json; then
+            echo "Waiting for the first $FILE.json"
+            exit 0
+          fi
+          gh release download "$(jq -r .tagName release.json)" --repo "$repo" --pattern "$FILE.json" --dir new
+          echo "ready=true" >> "$GITHUB_OUTPUT"
         env:
           GH_TOKEN: ${{ github.token }}
       - id: compare
+        if: steps.asset.outputs.ready == 'true'
         run: if cmp -s "new/$FILE.json" "bucket/$FILE.json"; then echo new=false; else echo new=true; fi >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.asset.outputs.ready == 'true'
         with:
           name: new-${{ inputs.tool }}
           path: new
   try:
     needs: look
-    if: needs.look.outputs.new == 'true' || github.event_name != 'schedule'
+    if: needs.look.outputs.ready == 'true' && (needs.look.outputs.new == 'true' || github.event_name != 'schedule')
     runs-on: windows-latest
     timeout-minutes: 15
     steps:

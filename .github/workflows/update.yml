@@ -17,6 +17,7 @@ jobs:
         include:
           - { tool: arc, file: archee-arc }
           - { tool: anticook, file: anticook }
+          - { tool: cadaver, file: cadaver }
     permissions:
       contents: write
     uses: ./.github/workflows/tool.yml
