@@ -13,6 +13,7 @@ Then type `arc`. No [Scoop](https://scoop.sh) yet? It takes a minute, and no adm
 | --- | --- |
 | [archee-arc](https://github.com/Archee-Studio/arc) | The language for machines, with the command that checks and draws them. |
 | [anticook](https://github.com/Archee-Studio/anticook) | Cooks your quota before it goes stale. |
+| [cadaver](https://github.com/Archee-Studio/cadaver) | Reads, edits and plots DWG and DXF drawings from the command line. |
 
 ## One scoop found water on Mars.
 
