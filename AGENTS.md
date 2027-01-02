@@ -26,4 +26,5 @@ We build the agents that build the machines that build the world, so that more p
 | --- | --- |
 | [arc](https://github.com/Archee-Studio/arc) | writes `archee-arc.json` in each release |
 | [anticook](https://github.com/Archee-Studio/anticook) | writes `anticook.json` in each release |
+| [cadaver](https://github.com/Archee-Studio/cadaver) | writes `cadaver.json` with its Windows ZIP |
 | [homebrew-tap](https://github.com/Archee-Studio/homebrew-tap) | the same for Mac and Linux |
