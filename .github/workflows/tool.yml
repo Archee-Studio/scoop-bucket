@@ -27,7 +27,7 @@ jobs:
       - id: asset
         run: |
           repo="Archee-Studio/$TOOL"
-          if [[ ! -f "bucket/$FILE.json" ]]; then
+          if [[ "$TOOL" == cadaver || ! -f "bucket/$FILE.json" ]]; then
             tag=$(gh release list --repo "$repo" --exclude-drafts --limit 1 --json tagName --jq '.[0].tagName // empty')
             if [[ -z "$tag" ]]; then exit 0; fi
             gh release view "$tag" --repo "$repo" --json tagName,assets > release.json
