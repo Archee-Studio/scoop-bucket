@@ -1,0 +1,14 @@
+{
+    "version": "0.0.5",
+    "description": "Opens, changes and plots DWG and DXF drawings without a window",
+    "homepage": "https://github.com/Archee-Studio/cadaver",
+    "license": "MPL-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Archee-Studio/cadaver/releases/download/v0.0.5/cadaver-0.0.5-windows-x86_64.zip",
+            "hash": "36e2f936d5dce72b1cbd9314e7d945a85ec1a387787ae67d4079a42ee33d00bc",
+            "extract_dir": "cadaver-0.0.5-windows-x86_64"
+        }
+    },
+    "bin": "cadaver.exe"
+}
